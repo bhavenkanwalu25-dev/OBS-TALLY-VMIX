@@ -1,0 +1,48 @@
+{
+  "atem": {
+    "mode": "real",
+    "ip": "",
+    "me": 2
+  },
+  "server": {
+    "bind": "0.0.0.0",
+    "advertised_ip": "",
+    "port": 8765
+  },
+  "heartbeat": {
+    "interval": 2.0,
+    "timeout": 6.0
+  },
+  "observers": {
+    "OBS1": {
+      "input": 1,
+      "pc_ip": "",
+      "camera_name": "CAM 1"
+    },
+    "OBS2": {
+      "input": 2,
+      "pc_ip": "",
+      "camera_name": "CAM 2"
+    },
+    "OBS3": {
+      "input": 3,
+      "pc_ip": "",
+      "camera_name": "CAM 3"
+    },
+    "OBS4": {
+      "input": 4,
+      "pc_ip": "",
+      "camera_name": "CAM 4"
+    },
+    "OBS5": {
+      "input": 5,
+      "pc_ip": "",
+      "camera_name": "CAM 5"
+    },
+    "OBS6": {
+      "input": 6,
+      "pc_ip": "",
+      "camera_name": "CAM 6"
+    }
+  }
+}

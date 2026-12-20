@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wire it up - BHAVEN OBS TALLY</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="mark">BHAVEN <span>OBS</span> TALLY</h1>
+      <p class="tag">Tell it where the switcher lives and who sits where.</p>
+    </div>
+    <nav><a href="/">Live board</a><a class="here" href="/settings">Wire it up</a></nav>
+  </header>
+  <div id="banners" style="margin-top:16px"></div>
+
+  <section class="panel" style="margin-top:18px">
+    <h2>Meet the switcher</h2>
+    <p>Read-only. We only listen to what the ATEM says. We never switch anything.</p>
+    <div class="row">
+      <label>Where do tallies come from?
+        <select id="mode"><option value="real">My real ATEM</option><option value="simulator">Simulator (pretend, for testing)</option></select></label>
+      <label>ATEM IP address<input id="atemIp" placeholder="Enter or discover ATEM IP" inputmode="decimal"></label>
+      <label>Tally source<select id="me"><option value="1">M/E 1</option><option value="2">M/E 2</option><option value="3">M/E 3</option><option value="4">M/E 4</option></select></label>
+    </div>
+    <p style="margin:12px 0 0" id="atemLine"></p>
+    <p style="margin:10px 0 0"><button class="ghost" id="discoverAtem">Find ATEM on this LAN</button> <button class="ghost" id="reconnect">Reconnect to the ATEM</button></p><p class="muted">Discovery checks the local IPv4 /24 for the ATEM control port. If your network blocks this, enter the ATEM IP manually.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Who sits where</h2>
+    <p>Assign any of the 40 physical SDI inputs to each observer, then give it a camera name. All observers follow the single M/E selected above.</p>
+    <table><thead><tr><th>Observer</th><th>ATEM input (1–40)</th><th>Camera name</th><th>PC label (optional)</th><th>Right now</th></tr></thead><tbody id="mapRows"></tbody></table>
+    <div id="dupMsg"></div>
+  </section>
+
+  <section class="panel">
+    <h2>The server</h2>
+    <p>Observer PCs discover this controller automatically on the same LAN. This PC's LAN address is detected automatically; you can override it if the PC has multiple network adapters.</p>
+    <div class="row">
+      <label>Listen on (bind address)<input id="bind" placeholder="0.0.0.0"></label>
+      <label>IP to show observers (empty = auto)<input id="adv" placeholder="auto-detect"></label>
+      <label>Port<input id="port" inputmode="numeric"></label>
+    </div>
+    <p style="margin:12px 0 0" id="srvLine"></p>
+    <p style="margin:10px 0 0"><button class="ghost" id="restart">Restart server</button></p>
+  </section>
+
+  <section class="panel">
+    <h2>Heartbeat</h2>
+    <p>How often observers say "still here", and how long silence is allowed before we call them gone.</p>
+    <div class="row">
+      <label>Every (seconds)<input id="hbI" inputmode="decimal"></label>
+      <label>Gone after (seconds)<input id="hbT" inputmode="decimal"></label>
+    </div>
+  </section>
+
+  <button class="red" id="save">Save it</button>
+  <div id="result"></div>
+</div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/settings.js"></script>
+</body>
+</html>
