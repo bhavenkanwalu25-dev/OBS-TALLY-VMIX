@@ -1,3 +1,4 @@
+```yaml
 name: Build Bhaven OBS Tally Windows Applications
 
 on:
@@ -9,16 +10,21 @@ permissions:
 jobs:
   build-windows:
     runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
+    defaults:
+      run:
+        working-directory: Bhaven_OBS_Tally_V2
 
-      - uses: actions/setup-python@v5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
           python -m pip install -r requirements-build.txt
 
       - name: Run tests
@@ -40,9 +46,10 @@ jobs:
           & $iscc packaging/Bhaven_Tally_Observer.iss
           if ($LASTEXITCODE -ne 0) { throw 'Observer installer failed' }
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload Windows applications
+        uses: actions/upload-artifact@v4
         with:
           name: BHAVEN_OBS_TALLY_V3_2_WINDOWS_RELEASE
-          path: |
-            dist/
+          path: Bhaven_OBS_Tally_V2/dist/
           if-no-files-found: error
+```
